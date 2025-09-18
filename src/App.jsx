@@ -8,7 +8,7 @@ import Physics from './components/physics/Physics';
 import Chemistry from './components/chemistry/Chemistry';
 import English from './components/english/English';
 import General from './components/General/General';
-import MathQuiz from './components/math/mathquiz/mathQuiz';
+import MathQuiz from './components/math/math_quiz/MathQuiz';
 import Equation from './components/math/equation/Equation';
 import SynonymGame from './components/english/synonym/SynonymGame';
 import SpellingScramble from './components/english/wordscrambled/SpellingScramble';
@@ -17,6 +17,7 @@ import ChartGame from './components/math/chartgame/ChartGame';
 import NewtonLow from './components/physics/NewtonLaw/NewtonLow';
 import MoleculeGame from './components/chemistry/MoliCuleGame/MoliculeGame';
 import PictureOfTheDay from './components/General/PictureOfTheDay';
+import MiniQuiz from './components/chemistry/game2/MiniQuiz';
 
 
 const App = () => {
@@ -26,7 +27,7 @@ const App = () => {
         <Route path="/" element={<Home />} />
 
         <Route path="/math" element={<Math />}> </Route>
-          <Route path="math-quiz" element={<MathQuiz />} />
+          <Route path="math-quiz" element={<MathQuiz/>} />
               <Route path="chart-game" element={<ChartGame/>} />
           <Route path="equation-solver" element={<Equation />} />
       <Route path="synonym-game" element={<SynonymGame />} />
@@ -39,6 +40,7 @@ const App = () => {
         <Route path="/physics" element={<Physics />} />
          <Route path="/newton-low" element={<NewtonLow/>} />
          <Route path="/molicule-game" element={<MoleculeGame/>}/>
+           <Route path="/miniquiz" element={<MiniQuiz/>}/>
 
         <Route path="/chemistry" element={<Chemistry />} />
         <Route path="/english" element={<English />} />

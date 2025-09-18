@@ -72,7 +72,7 @@ const HeroSection = () => {
                 bg-white
               "
             >
-              {/* Image on top */}
+            
               <div className="w-full h-48 bg-gray-100 flex items-center justify-center overflow-hidden">
                 <img
                   src={element.image}

@@ -39,7 +39,7 @@ function PictureOfTheDay() {
   const handleDateChange = (e) => {
     const selected = e.target.value;
     // if (selected < "1995-06-16") return alert("Date must be after 1995-06-16");
-    // if (selected > new Date().toISOString().slice(0, 10)) return alert("Date cannot be in the future");
+    if (selected > new Date().toISOString().slice(0, 10)) return alert("Date cannot be in the future");
     setDate(selected);
   };
 

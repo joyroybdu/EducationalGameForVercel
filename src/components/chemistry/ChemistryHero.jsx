@@ -9,6 +9,12 @@ const cards = [
     gameName: "molicule-game",
     image:molicule,
   },
+  {
+    id: 2,
+    title: "MIniQuiz",
+    gameName: "miniquiz",
+    image:molicule,
+  },
   
 ];
 
