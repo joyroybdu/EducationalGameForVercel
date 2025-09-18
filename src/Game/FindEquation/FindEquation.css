@@ -1,0 +1,168 @@
+.game-wrapper-for-find-equation {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-header {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 10;
+}
+
+.game-title {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    margin-bottom: 5px;
+    text-align: center;
+    font-size: 2.5rem;
+}
+
+.game-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.home-button, .music-button {
+    padding: 5px 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.3s;
+}
+
+.home-button:hover, .music-button:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+
+
+.game-container-for-find-equation {
+    width: 100%;
+    max-width: 800px;
+    height: 700px;
+    border: 3px solid #333;
+    border-radius: 2px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    background-color: #2d3436;
+   
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+    .game-container-for-find-equation {
+        width: 80%;
+        height: 80%;
+        max-width: none;
+        max-height: none;
+    }
+    
+    .game-header {
+        padding: 15px;
+    }
+    
+    .game-title {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+    
+    .game-controls {
+        gap: 10px;
+    }
+    
+    .home-button, .music-button {
+        padding: 10px 15px;
+        font-size: 1rem;
+    }
+    
+    
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .game-container-for-find-equation {
+        width: 90%;
+        height: 70%;
+    }
+    
+    .game-title {
+        font-size: 1.8rem;
+    }
+    
+    .game-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .home-button, .music-button {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Very small mobile devices */
+@media (max-width: 320px) {
+    .game-title {
+        font-size: 1.5rem;
+    }
+    
+    .home-button, .music-button {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Tall mobile devices */
+@media (max-height: 700px) and (max-width: 768px) {
+    .game-container-for-find-equation {
+        height: 70%;
+    }
+    
+    .game-header {
+        padding: 10px;
+    }
+    
+    .game-title {
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+    }
+    
+    .game-content {
+        padding: 10px;
+    }
+}
+
+/* Landscape orientation */
+@media (max-height: 500px) and (orientation: landscape) {
+    .game-container-for-find-equation {
+        height: 90%;
+    }
+    
+    .game-header {
+        padding: 8px;
+    }
+    
+    .game-title {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+    }
+    
+    .game-controls {
+        gap: 5px;
+    }
+    
+    .home-button, .music-button {
+        padding: 5px 8px;
+        font-size: 0.7rem;
+    }
+}

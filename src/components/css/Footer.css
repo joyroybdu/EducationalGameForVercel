@@ -1,0 +1,146 @@
+/* === Footer.css === */
+
+/* Footer container with glassy effect */
+footer {
+    position: relative;
+    background: rgba(30, 35, 45, 0.85); /* Darker translucent background */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255 255 255 / 0.1);
+    color: #e0e0e0;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 1.2rem 1rem;
+    user-select: none;
+    font-size: 0.85rem;
+}
+
+/* Main content wrapper */
+footer > div.max-w-7xl {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+/* Headings with glowing effect */
+footer h2, footer h3 {
+    font-weight: 600;
+    color: #ffbb00; /* Soft gold for a modern vibe */
+    text-shadow:
+        0 0 6px #ffbb00,
+        0 0 12px #ffbb00;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Paragraphs, links, and list items */
+footer p, footer ul, footer a {
+    color: #bbb;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 0.25s ease;
+    font-weight: 400;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Unordered list styling */
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+/* List item spacing */
+footer ul li {
+    margin-bottom: 0.4rem;
+}
+
+/* Link hover effect */
+footer ul li a:hover {
+    color: #ffbb00; /* Matching the heading glow */
+}
+
+/* Flex item for layout */
+footer div.flex-1 {
+    flex: 1 1 280px;
+    min-width: 180px;
+}
+
+/* Social icons container */
+.footer-icons-container {
+    display: flex;
+    gap: 0.8rem;
+}
+
+/* Social icon styling */
+.footer-icon {
+    font-size: 1.1rem;
+    color: #bbb;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-icon:hover {
+    color: #ffbb00;
+    transform: translateY(-3px);
+}
+
+/* Copyright section */
+.footer-copyright {
+    border-top: 1px solid rgba(255 255 255 / 0.1);
+    margin-top: 1.5rem;
+    padding-top: 0.8rem;
+    font-size: 0.75rem;
+    color: #888;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+@media (max-width: 767px) {
+    footer {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    footer > div.max-w-7xl {
+        flex-direction: row; /* Changed to row for horizontal layout */
+        flex-wrap: nowrap; /* Prevent wrapping to keep it on one line */
+        justify-content: space-around; /* Distributes items evenly */
+        align-items: center; /* Vertically centers items */
+        gap: 0.5rem; /* Reduced gap for a tighter fit */
+    }
+
+    footer h2, footer h3 {
+        font-size: 0.8rem; /* Smaller heading font size */
+        margin-bottom: 0.2rem;
+    }
+
+    footer p, footer ul, footer a {
+        font-size: 0.6rem; /* Smaller text size */
+    }
+
+    footer ul li {
+        margin-bottom: 0.1rem;
+    }
+
+    footer div.flex-1 {
+        min-width: unset; /* Remove min-width to allow shrinking */
+        flex: 1; /* Allow equal distribution of space */
+        text-align: center; /* Center the content within each flex item */
+    }
+
+    footer .footer-icons {
+        gap: 0.3rem; /* Reduced icon gap */
+        font-size: 0.7rem; /* Reduced icon size */
+        justify-content: center; /* Center the icons */
+    }
+    
+    footer > div:last-child {
+        margin-top: 0.5rem;
+        padding-top: 0.2rem;
+        font-size: 0.5rem;
+    }
+}

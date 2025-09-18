@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import math1 from '../../assets/math/math1.jpg';
-import math2 from '../../assets/math/math2.jpg';
+import physics from './physics.png';
+
 import Footer from '../shared/Footer';
 
 const cards = [
@@ -9,7 +9,7 @@ const cards = [
     id: 1,
     title: "Learn Newtons Low",
     gameName: "newton-low",
-    image: math1,
+    image: physics,
   },
   
 ];
@@ -23,39 +23,43 @@ const PhysicsHero = () => {
 
   return (
     <>
-    <main className="p-4 sm:p-6 max-w-6xl mx-auto">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+     <main className="p-6 max-w-6xl mx-auto">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {cards.map((element) => (
           <div
             key={element.id}
             onClick={() => handleCardClick(element.gameName)}
-            onKeyDown={(e) => e.key === 'Enter' && handleCardClick(element.gameName)}
             role="button"
             tabIndex={0}
-            className="group rounded-2xl overflow-hidden shadow-lg bg-white hover:shadow-2xl hover:outline hover:outline-2 hover:outline-blue-400 transition-all duration-300 cursor-pointer"
+            onKeyDown={(e) => e.key === "Enter" && handleCardClick(element.gameName)}
+            className="relative overflow-hidden rounded-3xl cursor-pointer group shadow-md border-2 border-gray-300 transition-all duration-500"
           >
-            {/* Top Image Section */}
-            <div className="h-52 overflow-hidden">
-              <img
-                src={element.image}
-                alt={element.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
+            {/* Card Image */}
+            <img
+              src={element.image}
+              alt={element.title}
+              className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+
+            {/* Glassy Overlay on Hover */}
+            <div className="absolute inset-0 bg-white/20 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-center items-center text-center p-5">
+              <p className="text-sm text-blue-200 mb-2 capitalize">
+                {element.gameName.replace(/-/g, " ")}
+              </p>
+              <h3 className="text-xl font-bold text-white drop-shadow-lg">
+                {element.title}
+              </h3>
             </div>
 
-            {/* Bottom Content Section */}
-            <div className="p-4 flex flex-col justify-between gap-2 bg-gray-50 h-40">
-              <p className="text-sm text-gray-600 capitalize">{element.gameName.replace(/-/g, ' ')}</p>
-              <h3 className="text-lg font-semibold text-gray-800">{element.title}</h3>
-              <button className="mt-auto px-4 py-2 rounded-lg bg-blue-500 text-white text-sm font-medium hover:bg-blue-600 transition">
-                ▶ Play Now
-              </button>
-            </div>
+            <style>{`
+              .group:hover img {
+                filter: brightness(0.8);
+              }
+            `}</style>
           </div>
         ))}
       </div>
     </main>
-    <Footer/>
     </>
   );
 };

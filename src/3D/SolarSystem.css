@@ -1,0 +1,190 @@
+/* SolarSystem.css */
+.solar-system-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #000428, #004e92);
+  color: white;
+  overflow: hidden;
+  position: relative;
+}
+
+h1 {
+  margin-top: 20px;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff;
+}
+
+.controls {
+  text-align: center;
+  margin: 20px 0;
+  z-index: 10;
+}
+
+.controls button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 10px;
+  transition: background 0.3s;
+}
+
+.controls button:hover {
+  background: #45a049;
+}
+
+.solar-system-scene {
+  position: relative;
+  width: 1000px;
+  height: 600px;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.star-field {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  background-image: radial-gradient(white 1px, transparent 2px);
+  background-size: 100px 100px;
+  transform: translateZ(-500px);
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.celestial-body {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  transform-origin: center;
+}
+
+.celestial-body:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+.body-name {
+  position: absolute;
+  color: white;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px black;
+  transform: translateY(-130%);
+  white-space: nowrap;
+}
+
+.rings {
+  position: absolute;
+  border-radius: 50%;
+  border: 8px solid rgba(210, 180, 140, 0.7);
+  transform: rotateX(75deg);
+  box-sizing: border-box;
+}
+
+.sun {
+  z-index: 10;
+}
+
+.info-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.9);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #00bfff;
+  box-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+  max-width: 400px;
+  z-index: 100;
+}
+
+.info-content h2 {
+  color: #00bfff;
+  margin-top: 0;
+}
+
+.info-content button {
+  background: #00bfff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* Animations */
+@keyframes orbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotateY(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotateY(360deg);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 1100px) {
+  .solar-system-scene {
+    width: 800px;
+    height: 500px;
+  }
+  
+  .celestial-body {
+    transform: scale(0.8) translate(-50%, -50%);
+  }
+  
+  .celestial-body:hover {
+    transform: scale(1) translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 850px) {
+  .solar-system-scene {
+    width: 600px;
+    height: 400px;
+  }
+  
+  .celestial-body {
+    transform: scale(0.6) translate(-50%, -50%);
+  }
+  
+  .celestial-body:hover {
+    transform: scale(0.8) translate(-50%, -50%);
+  }
+}

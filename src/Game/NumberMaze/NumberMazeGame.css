@@ -1,0 +1,83 @@
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  background-image: url('https://images.unsplash.com/photo-1532274402911-5a369e4c4bb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.game-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 0;
+}
+
+.game-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+#game-container {
+  border: 3px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .game-container {
+    padding: 10px;
+    justify-content: flex-start;
+    padding-top: 70px;
+  }
+  
+  #game-container {
+    border-width: 2px;
+  }
+}
+
+/* Prevent text selection during gameplay */
+#game-container canvas {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Virtual joystick styles */
+.joystick-base {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 80px;
+  height: 80px;
+  background-color: rgba(136, 136, 136, 0.5);
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.joystick-thumb {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(204, 204, 204, 0.7);
+  border-radius: 50%;
+  z-index: 11;
+}

@@ -6,9 +6,23 @@ import ChemistryHero from './ChemistryHero'
 const Chemistry = () => {
   return (
   <>
-  <Navbar/>
-  <ChemistryHero/>
-  <Footer/>
+  <div className="page-container">
+      <Navbar />
+      <div className="content-wrap">
+        <ChemistryHero />
+      </div>
+      <Footer />
+      <style>{`
+        .page-container {
+          display: flex;
+          flex-direction: column;
+          min-height: 100vh;
+        }
+        .content-wrap {
+          flex: 1;
+        }
+      `}</style>
+    </div>
   </>
   )
 }
